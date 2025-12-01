@@ -9,6 +9,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.smartfit.R;
+import com.example.smartfit.view.SignUpActivity;
 import com.example.smartfit.controller.AuthController;
 
 /**
@@ -78,6 +79,7 @@ public class LoginActivity extends AppCompatActivity {
     public void onBackPressed() {
         // Disable back button on login screen
         // Or you can close the app
+        super.onBackPressed();
         finishAffinity();
     }
 }

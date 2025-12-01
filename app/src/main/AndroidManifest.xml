@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     package="com.example.smartfit">
 
     <!-- Permissions -->
@@ -9,12 +10,16 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Add this permission at the top of AndroidManifest.xml (OUTSIDE <application> tag) -->
 
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <application
         android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ic_workouts"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@drawable/ic_workouts"
         android:supportsRtl="true"
         android:theme="@style/Theme.SmartFit">
 
@@ -48,27 +53,6 @@
             android:name=".view.HomeActivity"
             android:exported="false" />
 
-        <!-- Other activities will be added here later -->
-        <!--
-        <activity android:name=".view.WorkoutListActivity" android:exported="false" />
-        <activity android:name=".view.WorkoutDetailActivity" android:exported="false" />
-        <activity android:name=".view.StartWorkoutActivity" android:exported="false" />
-        <activity android:name=".view.ScanPoseActivity" android:exported="false" />
-        <activity android:name=".view.StatsActivity" android:exported="false" />
-        <activity android:name=".view.SettingsActivity" android:exported="false" />
-        <activity android:name=".view.CoachBotActivity" android:exported="false" />
-        -->
-
-        <!-- Services will be added here later -->
-        <!--
-        <service android:name=".services.WorkoutReminderService" android:exported="false" />
-        -->
-
-        <!-- Broadcast Receivers will be added here later -->
-        <!--
-        <receiver android:name=".receivers.BatteryReceiver" android:exported="false" />
-        <receiver android:name=".receivers.NetworkReceiver" android:exported="false" />
-        -->
         <activity
             android:name=".view.AddWorkoutActivity"
             android:label="Add Workout"
@@ -78,6 +62,38 @@
             android:name=".view.EditWorkoutActivity"
             android:label="Edit Workout"
             android:parentActivityName=".view.HomeActivity" />
+        <activity
+            android:name=".view.AddWorkoutActivity"
+            android:label="Add Workout"
+            android:parentActivityName=".view.HomeActivity"
+            tools:ignore="DuplicateActivity" />
+
+        <activity
+            android:name=".view.EditWorkoutActivity"
+            android:label="Edit Workout"
+            android:parentActivityName=".view.HomeActivity"
+            tools:ignore="DuplicateActivity" />
+
+        <activity
+            android:name=".view.WorkoutTimerActivity"
+            android:label="Workout Timer"
+            android:screenOrientation="fullSensor"
+            android:parentActivityName=".view.HomeActivity" />
+        <!-- SERVICE DECLARATION (TP4) -->
+        <service
+            android:name=".service.WorkoutReminderService"
+            android:enabled="true"
+            android:exported="false">
+            <!-- exported="false" means only this app can start the service -->
+        </service>
+
+        <!-- BROADCAST RECEIVER DECLARATION (TP4) -->
+        <receiver
+            android:name=".service.WorkoutReminderReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <!-- This receiver will be triggered by AlarmManager -->
+        </receiver>
     </application>
 
 </manifest>

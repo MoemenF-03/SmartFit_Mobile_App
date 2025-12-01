@@ -8,6 +8,7 @@ public class Workout {
     private int reps;
     private int sets;
     private String date;
+    private String status; // "planned", "in_progress", "completed"
 
     // Constructor for new workout (without id)
     public Workout(int userId, String exerciseName, double weight, int reps, int sets, String date) {
@@ -17,10 +18,11 @@ public class Workout {
         this.reps = reps;
         this.sets = sets;
         this.date = date;
+        this.status = "planned"; // Default status
     }
 
     // Constructor for existing workout (with id)
-    public Workout(int id, int userId, String exerciseName, double weight, int reps, int sets, String date) {
+    public Workout(int id, int userId, String exerciseName, double weight, int reps, int sets, String date, String status) {
         this.id = id;
         this.userId = userId;
         this.exerciseName = exerciseName;
@@ -28,6 +30,7 @@ public class Workout {
         this.reps = reps;
         this.sets = sets;
         this.date = date;
+        this.status = status != null ? status : "planned";
     }
 
     // Getters
@@ -59,6 +62,10 @@ public class Workout {
         return date;
     }
 
+    public String getStatus() {
+        return status;
+    }
+
     // Setters
     public void setId(int id) {
         this.id = id;
@@ -88,6 +95,10 @@ public class Workout {
         this.date = date;
     }
 
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
     // Calculate total volume (weight × reps × sets)
     public double getTotalVolume() {
         return weight * reps * sets;
@@ -102,6 +113,7 @@ public class Workout {
                 ", reps=" + reps +
                 ", sets=" + sets +
                 ", date='" + date + '\'' +
+                ", status='" + status + '\'' +
                 '}';
     }
 }

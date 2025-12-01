@@ -22,6 +22,7 @@ import com.example.smartfit.model.Workout;
 import com.example.smartfit.utils.SessionManager;
 import com.example.smartfit.view.AddWorkoutActivity;
 import com.example.smartfit.view.EditWorkoutActivity;
+import com.example.smartfit.view.WorkoutTimerActivity;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import java.util.ArrayList;
 import java.util.List;
@@ -40,6 +41,8 @@ public class WorkoutsFragment extends Fragment implements WorkoutAdapter.OnWorko
     private ActivityResultLauncher<Intent> addWorkoutLauncher;
     // Activity Result Launcher for Edit Workout
     private ActivityResultLauncher<Intent> editWorkoutLauncher;
+    // Activity Result Launcher for Workout Timer
+    private ActivityResultLauncher<Intent> workoutTimerLauncher;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -61,6 +64,14 @@ public class WorkoutsFragment extends Fragment implements WorkoutAdapter.OnWorko
                     if (result.getResultCode() == getActivity().RESULT_OK) {
                         loadWorkouts(); // Refresh list
                         Toast.makeText(requireContext(), "Workout updated!", Toast.LENGTH_SHORT).show();
+                    }
+                });
+
+        workoutTimerLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == getActivity().RESULT_OK) {
+                        loadWorkouts(); // Refresh list to show completed status
                     }
                 });
     }
@@ -136,6 +147,17 @@ public class WorkoutsFragment extends Fragment implements WorkoutAdapter.OnWorko
                 })
                 .setNegativeButton("Cancel", null)
                 .show();
+    }
+
+    @Override
+    public void onStartWorkout(Workout workout) {
+        if (!"in_progress".equals(workout.getStatus()) && !"completed".equals(workout.getStatus())) {
+            workout.setStatus("in_progress");
+            workoutController.updateWorkout(workout);
+        }
+        Intent intent = new Intent(requireContext(), WorkoutTimerActivity.class);
+        intent.putExtra("WORKOUT_ID", workout.getId());
+        workoutTimerLauncher.launch(intent);
     }
 
     @Override

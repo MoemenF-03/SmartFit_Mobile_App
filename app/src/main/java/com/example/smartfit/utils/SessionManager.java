@@ -15,7 +15,6 @@ public class SessionManager {
     private static final String KEY_EMAIL = "email";
     private static final String KEY_FULL_NAME = "fullName";
 
-
     private SharedPreferences prefs;
     private SharedPreferences.Editor editor;
     private Context context;
@@ -78,6 +77,45 @@ public class SessionManager {
      */
     public void logout() {
         editor.clear();
+        editor.apply();
+    }
+
+
+    // =========================
+    // FITNESS DATA EXTENSION
+    // =========================
+
+    public void saveFitnessData(String age, String weight, String height, String gender) {
+        editor.putString("user_age", age);
+        editor.putString("user_weight", weight);
+        editor.putString("user_height", height);
+        editor.putString("user_gender", gender);
+        editor.apply();
+    }
+
+    public String getUserAge() {
+        return prefs.getString("user_age", null);
+    }
+
+    public String getUserWeight() {
+        return prefs.getString("user_weight", null);
+    }
+
+    public String getUserHeight() {
+        return prefs.getString("user_height", null);
+    }
+
+    public String getUserGender() {
+        return prefs.getString("user_gender", null);
+    }
+
+    public void updateWeight(String weight) {
+        editor.putString("user_weight", weight);
+        editor.apply();
+    }
+
+    public void updateHeight(String height) {
+        editor.putString("user_height", height);
         editor.apply();
     }
 }

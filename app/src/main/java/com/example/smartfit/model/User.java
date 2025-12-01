@@ -6,6 +6,10 @@ package com.example.smartfit.model;
  */
 public class User {
     private int id;
+    private int age;
+    private double height; // cm
+    private double bodyWeight; // kg
+    private String gender;
     private String username;
     private String email;
     private String password;
@@ -33,6 +37,17 @@ public class User {
     }
 
     // Getters and Setters
+    public int getAge() { return age; }
+    public void setAge(int age) { this.age = age; }
+
+    public double getHeight() { return height; }
+    public void setHeight(double height) { this.height = height; }
+
+    public double getBodyWeight() { return bodyWeight; }
+    public void setBodyWeight(double bodyWeight) { this.bodyWeight = bodyWeight; }
+
+    public String getGender() { return gender; }
+    public void setGender(String gender) { this.gender = gender; }
     public int getId() {
         return id;
     }

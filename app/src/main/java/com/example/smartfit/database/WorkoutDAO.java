@@ -26,6 +26,7 @@ public class WorkoutDAO {
         values.put(DBHelper.COLUMN_REPS, workout.getReps());
         values.put(DBHelper.COLUMN_SETS, workout.getSets());
         values.put(DBHelper.COLUMN_DATE, workout.getDate());
+        values.put(DBHelper.COLUMN_STATUS, workout.getStatus() != null ? workout.getStatus() : "planned");
 
         long id = db.insert(DBHelper.TABLE_WORKOUTS, null, values);
         db.close();
@@ -47,7 +48,7 @@ public class WorkoutDAO {
                 selectionArgs,
                 null,
                 null,
-                DBHelper.COLUMN_DATE + " DESC" // Sort by date descending
+                DBHelper.COLUMN_DATE + " DESC"
         );
 
         if (cursor != null && cursor.moveToFirst()) {
@@ -60,7 +61,14 @@ public class WorkoutDAO {
                 int sets = cursor.getInt(cursor.getColumnIndexOrThrow(DBHelper.COLUMN_SETS));
                 String date = cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.COLUMN_DATE));
 
-                Workout workout = new Workout(id, userIdCol, exerciseName, weight, reps, sets, date);
+                // Get status column (with default fallback)
+                String status = "planned";
+                int statusIndex = cursor.getColumnIndex(DBHelper.COLUMN_STATUS);
+                if (statusIndex != -1) {
+                    status = cursor.getString(statusIndex);
+                }
+
+                Workout workout = new Workout(id, userIdCol, exerciseName, weight, reps, sets, date, status);
                 workouts.add(workout);
             } while (cursor.moveToNext());
 
@@ -98,7 +106,14 @@ public class WorkoutDAO {
             int sets = cursor.getInt(cursor.getColumnIndexOrThrow(DBHelper.COLUMN_SETS));
             String date = cursor.getString(cursor.getColumnIndexOrThrow(DBHelper.COLUMN_DATE));
 
-            workout = new Workout(id, userId, exerciseName, weight, reps, sets, date);
+            // Get status column (with default fallback)
+            String status = "planned";
+            int statusIndex = cursor.getColumnIndex(DBHelper.COLUMN_STATUS);
+            if (statusIndex != -1) {
+                status = cursor.getString(statusIndex);
+            }
+
+            workout = new Workout(id, userId, exerciseName, weight, reps, sets, date, status);
             cursor.close();
         }
 
@@ -116,6 +131,7 @@ public class WorkoutDAO {
         values.put(DBHelper.COLUMN_REPS, workout.getReps());
         values.put(DBHelper.COLUMN_SETS, workout.getSets());
         values.put(DBHelper.COLUMN_DATE, workout.getDate());
+        values.put(DBHelper.COLUMN_STATUS, workout.getStatus());
 
         String whereClause = DBHelper.COLUMN_WORKOUT_ID + " = ?";
         String[] whereArgs = {String.valueOf(workout.getId())};
@@ -169,4 +185,5 @@ public class WorkoutDAO {
         db.close();
         return totalVolume;
     }
+
 }
